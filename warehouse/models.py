@@ -4,9 +4,9 @@ from django.db import models
 from django.db.models import Q
 
 
+
 class UserProfile(models.Model):
     
-
     class Role(models.TextChoices):
         ADMIN = "admin", "Admin"
         AUDITOR = "auditor", "Auditor"
@@ -21,6 +21,7 @@ class UserProfile(models.Model):
         return f"{self.user.username} ({self.role})"
 
 
+
 class Location(models.Model):
     
     label = models.CharField(max_length=2, unique=True)  # "B2"
@@ -33,6 +34,7 @@ class Location(models.Model):
 
     def __str__(self):
         return self.label
+
 
 
 class Pallet(models.Model):
@@ -79,6 +81,7 @@ class Pallet(models.Model):
         return f"{self.pallet_number} - {self.item_name}"
 
 
+
 class Shuttle(models.Model):
     """Only one row is needed. Values are just stored, not simulated."""
 
@@ -90,6 +93,7 @@ class Shuttle(models.Model):
 
     def __str__(self):
         return self.identifier
+
 
 
 class DailyOccupancy(models.Model):
