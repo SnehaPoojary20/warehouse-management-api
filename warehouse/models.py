@@ -4,9 +4,9 @@ from django.db import models
 from django.db.models import Q
 
 
-
 class UserProfile(models.Model):
-    
+    """Extra info for Django's built-in User: which role they have."""
+
     class Role(models.TextChoices):
         ADMIN = "admin", "Admin"
         AUDITOR = "auditor", "Auditor"
@@ -21,13 +21,13 @@ class UserProfile(models.Model):
         return f"{self.user.username} ({self.role})"
 
 
-
 class Location(models.Model):
-    
+    """One square on the 5x5 grid. 25 rows total; A1 is the transfer point."""
+
     label = models.CharField(max_length=2, unique=True)  # "B2"
     column = models.CharField(max_length=1)  # "A".."E"
     row = models.PositiveSmallIntegerField()  # 1..5
-    is_transfer_point = models.BooleanField(default=False)  
+    is_transfer_point = models.BooleanField(default=False)  # True only for A1
 
     class Meta:
         ordering = ["row", "column"]
@@ -36,14 +36,14 @@ class Location(models.Model):
         return self.label
 
 
-
 class Pallet(models.Model):
     pallet_number = models.CharField(max_length=50)
     barcode = models.CharField(max_length=100)
     item_name = models.CharField(max_length=200)
     quantity = models.PositiveIntegerField()
 
-    
+    # OneToOne = a location can hold at most one pallet.
+    # location is empty (None) once the pallet is unloaded.
     location = models.OneToOneField(
         Location,
         null=True,
@@ -81,7 +81,6 @@ class Pallet(models.Model):
         return f"{self.pallet_number} - {self.item_name}"
 
 
-
 class Shuttle(models.Model):
     """Only one row is needed. Values are just stored, not simulated."""
 
@@ -93,7 +92,6 @@ class Shuttle(models.Model):
 
     def __str__(self):
         return self.identifier
-
 
 
 class DailyOccupancy(models.Model):
